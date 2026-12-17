@@ -1,0 +1,63 @@
+.s-karta { border: 0; border-radius: 1rem; box-shadow: 0 .25rem 1rem rgba(31, 58, 95, .12); overflow: hidden; }
+.s-karta .card-header { background: linear-gradient(135deg, #1f3a5f, #19a7a8); color: #fff; font-weight: 600; border: 0; }
+.s-plan { width: 100%; height: auto; display: block; background: #fff; }
+.s-plan text { font-family: system-ui, "Segoe UI", Arial, sans-serif; }
+.s-nakladka { transition: fill .6s; }
+.s-wartosc { font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.s-znacznik rect { stroke-width: 2; }
+.s-ikona-etykieta { font-size: 34px; font-weight: 600; fill: #1f3a5f; paint-order: stroke; stroke: #fff; stroke-width: 7px; stroke-linejoin: round; }
+.s-status { display: inline-flex; align-items: center; gap: .4rem; }
+.s-punkt { width: .7rem; height: .7rem; border-radius: 50%; background: #adb5bd; display: inline-block; }
+.s-punkt.on { background: #2f9e44; animation: s-puls 1.4s ease-in-out infinite; }
+.s-systemy li { display: flex; align-items: center; justify-content: space-between; padding: .35rem 0; border-bottom: 1px solid #e9ecef; }
+.s-systemy li:last-child { border-bottom: 0; }
+
+.sys .wirnik, .sys .platek, .sys .plomien, .sys .kropla, .sys .fala, .sys .syrena { transform-box: fill-box; transform-origin: center; }
+.sys .plomien { transform-origin: 50% 100%; }
+[data-sys="wentylacja"][data-stan="0"] .wirnik { animation: none; }
+[data-sys="wentylacja"][data-stan="1"] .wirnik { animation: s-obrot 2.6s linear infinite; }
+[data-sys="wentylacja"][data-stan="2"] .wirnik { animation: s-obrot .55s linear infinite; }
+[data-sys="wentylacja"][data-stan="0"] circle:first-child { stroke: #adb5bd; }
+[data-sys="wentylacja"][data-stan="0"] .wirnik path { fill: #868e96; }
+[data-sys="klimatyzacja"][data-stan="0"] .platek { stroke: #868e96; }
+[data-sys="klimatyzacja"][data-stan="0"] circle:first-child { stroke: #adb5bd; }
+[data-sys="klimatyzacja"][data-stan="1"] .platek { animation: s-obrot 4s linear infinite; }
+[data-sys="pozar"][data-stan="0"] .plomien { display: none; }
+[data-sys="pozar"][data-stan="1"] .gasnica { display: none; }
+[data-sys="pozar"][data-stan="1"] .plomien { animation: s-plomien .45s ease-in-out infinite alternate; }
+[data-sys="zalanie"][data-stan="0"] .kropla { fill: #adb5bd; }
+[data-sys="zalanie"][data-stan="0"] .fala { stroke: #adb5bd; }
+[data-sys="zalanie"][data-stan="1"] .kropla { animation: s-kropla 1s ease-in-out infinite alternate; }
+[data-sys="zalanie"][data-stan="1"] .fala { animation: s-fala 1.2s ease-in-out infinite alternate; }
+[data-sys="wlamanie"][data-stan="0"] .syrena { display: none; }
+[data-sys="wlamanie"][data-stan="1"] .tarcza { display: none; }
+[data-sys="wlamanie"][data-stan="1"] .syrena { animation: s-syrena .35s linear infinite alternate; }
+.sys.alarm > g > circle:first-child { stroke: #e03131; stroke-width: 5; animation: s-alarm .7s ease-in-out infinite alternate; }
+#kociol .plomien { animation: s-plomien .8s ease-in-out infinite alternate; }
+
+@keyframes s-obrot { to { transform: rotate(360deg); } }
+@keyframes s-plomien { from { transform: scale(.85, .9); opacity: .8; } to { transform: scale(1.12, 1.18); opacity: 1; } }
+@keyframes s-kropla { from { transform: translateY(-3px); } to { transform: translateY(3px) scale(1.06); } }
+@keyframes s-fala { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+@keyframes s-syrena { from { transform: rotate(-10deg); filter: brightness(1); } to { transform: rotate(10deg); filter: brightness(1.7); } }
+@keyframes s-alarm { from { stroke-opacity: 1; } to { stroke-opacity: .15; } }
+@keyframes s-puls { 50% { opacity: .35; } }
+
+
+.s-wiersz { display: grid; margin-bottom: .6rem; border: 1px solid #ced4da; border-radius: .5rem; overflow: hidden; background: #fff; }
+.s-temp { grid-template-columns: 4.5rem 18rem minmax(0, 1fr) 3.5rem; }
+.s-sys { grid-template-columns: 18rem minmax(0, 1fr); }
+.s-wiersz .s-c { display: flex; align-items: center; padding: .55rem .9rem; background: #e9ecef; }
+.s-wiersz .s-id { justify-content: center; font-weight: 700; }
+.s-wiersz .s-jedn { justify-content: center; }
+.s-wiersz .form-control, .s-wiersz .form-select { border: 0; border-left: 1px solid #ced4da; border-right: 1px solid #ced4da; border-radius: 0; box-shadow: none; padding: .55rem .9rem; }
+.s-sys .form-select { border-right: 0; }
+.s-wiersz .s-c:nth-child(2) { border-left: 1px solid #ced4da; }
+.s-wiersz .s-c { white-space: nowrap; }
+
+
+@media (min-width: 1200px) { .s-lepki { position: sticky; top: 68px; } }
+
+.s-przewijana { max-height: calc(100vh - 150px); overflow: auto; }
+.s-przewijana thead th { position: sticky; top: 0; z-index: 2; }
+.s-ostatnie th, .s-ostatnie td { white-space: nowrap; }
